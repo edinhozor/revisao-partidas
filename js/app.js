@@ -207,6 +207,7 @@ async function analyzeGame(g, onProgress, token) {
 }
 
 async function openGame(g) {
+  stopAutoplay();
   if (state.analysisToken) state.analysisToken.cancelled = true;
   state.tryMode = null;
   const game = parseGame(g.pgn);
@@ -256,9 +257,31 @@ function firstKeyPly() {
 }
 
 // ---------------- render da partida ----------------
-function goto(ply) {
+// ---- reprodução automática (botão ▶, como no chess.com) ----
+let autoTimer = null;
+function stopAutoplay() {
+  clearInterval(autoTimer);
+  autoTimer = null;
+  $('#btnPlay').classList.remove('playing');
+}
+function toggleAutoplay() {
   const c = state.cur;
   if (!c) return;
+  if (autoTimer) return stopAutoplay();
+  if (c.ply >= c.game.plies.length) goto(0);
+  $('#btnPlay').classList.add('playing');
+  autoTimer = setInterval(() => {
+    const cur = state.cur;
+    if (!cur || cur.ply >= cur.game.plies.length) return stopAutoplay();
+    goto(cur.ply + 1, true);
+    if (cur.ply >= cur.game.plies.length) stopAutoplay();
+  }, 1200);
+}
+
+function goto(ply, fromAutoplay = false) {
+  const c = state.cur;
+  if (!c) return;
+  if (!fromAutoplay) stopAutoplay();
   state.tryMode = null;
   c.ply = Math.max(0, Math.min(c.game.plies.length, ply));
   render();
@@ -473,6 +496,7 @@ $('#graph').addEventListener('click', (e) => {
 
 // ---------------- modo "tente achar o lance" ----------------
 function startTry(i) {
+  stopAutoplay();
   const c = state.cur;
   state.tryMode = { i, fen: c.game.fens[i], attempts: 0, solved: false, msg: null, arrows: [], source: 'game' };
   render();
@@ -842,6 +866,9 @@ $('#btnStart').addEventListener('click', () => goto(0));
 $('#btnPrev').addEventListener('click', () => goto((state.cur?.ply ?? 0) - 1));
 $('#btnNext').addEventListener('click', () => goto((state.cur?.ply ?? 0) + 1));
 $('#btnEnd').addEventListener('click', () => goto(Infinity));
+$('#btnPlay').addEventListener('click', toggleAutoplay);
+// tira o foco dos botões depois do clique, para Espaço/setas não acionarem o botão de novo
+document.querySelectorAll('.controls button').forEach((b) => b.addEventListener('click', () => b.blur()));
 $('#btnNextErr').addEventListener('click', nextError);
 $('#btnFlip').addEventListener('click', () => {
   board.flipped = !board.flipped;
@@ -854,6 +881,7 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') goto(c.ply + 1);
   else if (e.key === 'ArrowUp') goto(0);
   else if (e.key === 'ArrowDown') goto(Infinity);
+  else if (e.key === ' ') toggleAutoplay();
   else if (e.key.toLowerCase() === 'e') nextError();
   else if (e.key.toLowerCase() === 'f') $('#btnFlip').click();
   else return;

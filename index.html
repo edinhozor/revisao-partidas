@@ -50,13 +50,16 @@
           <div id="board"></div>
         </div>
         <div class="players bottom" id="playerBottom"></div>
-        <div class="controls">
-          <button id="btnStart" title="Início (↑)">⏮</button>
-          <button id="btnPrev" title="Voltar (←)">◀</button>
-          <button id="btnNext" title="Avançar (→)">▶</button>
-          <button id="btnEnd" title="Fim (↓)">⏭</button>
-          <button id="btnNextErr" title="Próximo erro seu (E)">Próximo erro ⚠</button>
-          <button id="btnFlip" title="Girar tabuleiro (F)">⟲</button>
+        <div class="controls nav">
+          <button id="btnStart" title="Início (↑)"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 6l-7 6 7 6"/></svg></button>
+          <button id="btnPrev" title="Voltar (←)"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button id="btnPlay" title="Reproduzir lances automaticamente (Espaço)"><svg viewBox="0 0 24 24" class="ico-play"><path d="M8 5.5v13l10.5-6.5z" class="fill"/></svg><svg viewBox="0 0 24 24" class="ico-pause"><path d="M8 5v14M16 5v14"/></svg></button>
+          <button id="btnNext" title="Avançar (→)"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button id="btnEnd" title="Fim (↓)"><svg viewBox="0 0 24 24"><path d="M6 6l7 6-7 6M18 5v14"/></svg></button>
+        </div>
+        <div class="controls extra">
+          <button id="btnNextErr" title="Próximo erro seu (E)">⚠ Próximo erro</button>
+          <button id="btnFlip" title="Girar tabuleiro (F)">⟲ Girar tabuleiro</button>
         </div>
         <svg id="graph" class="graph" preserveAspectRatio="none"></svg>
       </div>

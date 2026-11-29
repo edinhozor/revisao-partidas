@@ -103,6 +103,15 @@ main { flex: 1; min-height: 0; }
 .players .clock { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500; }
 .controls { display: flex; gap: 6px; padding-left: 34px; }
 .controls button { flex: 1; }
+.controls.nav button { height: 44px; display: grid; place-items: center; background: #3a3936; border: none; border-radius: 8px; padding: 0; }
+.controls.nav button:hover { background: #4a4844; }
+.controls.nav svg { width: 22px; height: 22px; fill: none; stroke: #bdbbb7; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.controls.nav svg .fill { fill: #bdbbb7; stroke-width: 1.5; }
+.controls.nav button:hover svg { stroke: #fff; } .controls.nav button:hover svg .fill { fill: #fff; }
+#btnPlay .ico-pause { display: none; }
+#btnPlay.playing { background: #4b6a2e; }
+#btnPlay.playing .ico-play { display: none; } #btnPlay.playing .ico-pause { display: block; }
+.controls.extra button { font-size: 12px; padding: 4px 8px; color: var(--muted); }
 .graph { height: 70px; margin-left: 34px; background: #403e39; border-radius: 6px; cursor: pointer; }
 
 .panel { flex: 1; min-width: 300px; max-width: 470px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
