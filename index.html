@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisão de Partidas ♞</title>
+  <link rel="icon" href="pieces/wN.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="pieces/wN.svg" alt=""> Revisão de Partidas</div>
+    <nav class="tabs">
+      <button data-tab="partidas" class="active">Partidas</button>
+      <button data-tab="progresso">Meu progresso</button>
+      <button data-tab="treino">Treino dos meus erros</button>
+    </nav>
+    <form id="userForm" class="user">
+      <input id="username" placeholder="usuário do chess.com" autocomplete="off" spellcheck="false">
+      <select id="depth" title="Profundidade da análise">
+        <option value="12">Análise rápida</option>
+        <option value="14" selected>Análise normal</option>
+        <option value="17">Análise profunda</option>
+      </select>
+      <button type="submit">Carregar</button>
+    </form>
+  </header>
+
+  <main>
+    <!-- PARTIDAS -->
+    <section id="tab-partidas" class="tab active">
+      <aside class="games">
+        <div class="games-head">
+          <select id="filterClass">
+            <option value="">Todos os ritmos</option>
+            <option value="rapid">Rápidas</option>
+            <option value="blitz">Blitz</option>
+            <option value="bullet">Bullet</option>
+            <option value="daily">Diárias</option>
+          </select>
+          <button id="moreGames" title="Carregar mês anterior">+ mês</button>
+        </div>
+        <div id="gameList" class="game-list"><p class="muted pad">Carregando…</p></div>
+      </aside>
+
+      <div class="center">
+        <div class="players top" id="playerTop"></div>
+        <div class="board-wrap">
+          <div class="evalbar" id="evalbar"><div class="evalfill" id="evalfill"></div><span id="evaltext"></span></div>
+          <div id="board"></div>
+        </div>
+        <div class="players bottom" id="playerBottom"></div>
+        <div class="controls">
+          <button id="btnStart" title="Início (↑)">⏮</button>
+          <button id="btnPrev" title="Voltar (←)">◀</button>
+          <button id="btnNext" title="Avançar (→)">▶</button>
+          <button id="btnEnd" title="Fim (↓)">⏭</button>
+          <button id="btnNextErr" title="Próximo erro seu (E)">Próximo erro ⚠</button>
+          <button id="btnFlip" title="Girar tabuleiro (F)">⟲</button>
+        </div>
+        <svg id="graph" class="graph" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="panel">
+        <div id="coach" class="card coach"><p class="muted">Escolha uma partida na lista ao lado.</p></div>
+        <div id="summary" class="card summary hidden"></div>
+        <div id="moveList" class="card moves hidden"></div>
+      </div>
+    </section>
+
+    <!-- PROGRESSO -->
+    <section id="tab-progresso" class="tab">
+      <div class="progress-wrap" id="progress"></div>
+    </section>
+
+    <!-- TREINO -->
+    <section id="tab-treino" class="tab">
+      <div class="train-wrap">
+        <div class="center">
+          <div class="train-head" id="trainHead"></div>
+          <div class="board-wrap"><div id="trainBoard"></div></div>
+          <div class="controls">
+            <button id="trainHint">Dica 💡</button>
+            <button id="trainShow">Mostrar resposta</button>
+            <button id="trainNext">Próximo ▶</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="card" id="trainInfo"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
